@@ -1,0 +1,173 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact | Jaffa Restaurant-Sierra Leone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Simple CSS for styling -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+
+    /* Header / Logo */
+    header {
+      background-color: #0c3b2e;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    header img {
+      height: 80px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: #1e593f;
+      text-align: center;
+      padding: 10px 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main content */
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0c3b2e;
+    }
+
+    /* Contact Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    input, textarea {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #0c3b2e;
+      color: white;
+      font-size: 18px;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1e593f;
+    }
+
+    /* Map */
+    .map-container {
+      margin-top: 30px;
+    }
+    iframe {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <img src="Images/logo1.jpg" alt="Jaffa Restaurant Logo">
+    <h1>Jaffa Restaurant-Sierra Leone</h1>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <h2>Contact JAFFA</h2>
+    <p style="text-align:center;">Fill in the form below and send me a message directly on WhatsApp.</p>
+
+    <!-- CONTACT FORM -->
+    <form onsubmit="sendToWhatsApp(); return false;">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <!-- GOOGLE MAP -->
+    <div class="map-container">
+      <h2>My Location</h2>
+     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d19462878.
+     732266147!2d-39.137292099999996!3d53.4534519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.
+     1!3m3!1m2!1s0x487bb2262a31e2b1%3A0x629d1264f77e28f5!2sJaffa%20Restaurant!5e0!3m2!1sen!2ssl!4v1767257634556!5m2!1sen!2ssl
+     " width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+
+  <!-- WHATSAPP SCRIPT -->
+  <script>
+    function sendToWhatsApp() {
+      var name = document.getElementById("name").value;
+      var email = document.getElementById("email").value;
+      var message = document.getElementById("message").value;
+
+      var phoneNumber = "23275472011"; 
+      var whatsappURL =
+        "https://wa.me/" + phoneNumber +
+        "?text=" +
+        encodeURIComponent(
+          "Name: " + name + "\n" +
+          "Email: " + email + "\n" +
+          "Message: " + message
+        );
+
+      window.open(whatsappURL, "_blank");
+    }
+  </script>
+
+</body>
+</html>

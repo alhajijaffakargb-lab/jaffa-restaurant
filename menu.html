@@ -1,0 +1,101 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - JAFFA Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+
+    <div class="logo-area">
+    <a href="menu.html">
+        <img src="Images/logo1.jpg" alt="JAFFA Restaurant logo" class="logo-img">
+    </a>
+</div>
+    
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+
+<h2 style="text-align:center;">JAFFA RESTAURANT</h2>
+
+<div class="menu-container">
+
+    <div class="menu-item">
+        <img src="images/jollof.jpg" alt="Jollof Rice">
+        <h3>Jollof Rice</h3>
+        <p>Le 60</p>
+        <input type="checkbox" class="food" value="Jollof Rice - Le 60">
+    </div>
+
+    <div class="menu-item">
+        <img src="images/fried rice.jpg" alt="Fried Rice">
+        <h3>Fried Rice</h3>
+        <p>Le 70</p>
+        <input type="checkbox" class="food" value="Fried Rice-Le 70">
+    </div>
+
+    <div class="menu-item">
+        <img src="images/fufu.avif" alt="Fufu & Soup">
+        <h3>Fufu & Soup</h3>
+        <p>Le 40</p>
+        <input type="checkbox" class="food" value="Fufu & Soup - Le 40">
+    </div>
+
+    <div class="menu-item">
+        <img src="images/Acheke.jpg"alt="Acheke ">
+        <h3>Acheke </h3>
+        <p>Le 70</p>
+        <input type="checkbox" class="food" value="Acheke - Le 70">
+    </div>
+
+    <div class="menu-item">
+        <img src="images/goat soup.avif" alt="Goat Soup">
+        <h3>Goat soup</h3>
+        <p>Le 100</p>
+        <input type="checkbox" class="food" value="Goat Soup - Le 100">
+    </div>
+
+        <div class="menu-item">
+        <img src="images/chicken.avif"alt="Chicken">
+        <h3>Chicken</h3>
+        <p>Le 40</p>
+        <input type="checkbox" class="food" value="Chicken - Le 40">
+    </div>
+
+
+</div>
+
+<button class="order-btn" onclick="orderWhatsApp()">
+    Order Selected Items 
+</button>
+
+<script>
+function orderWhatsApp() {
+    let selectedFoods = document.querySelectorAll('.food:checked');
+    let message = "Hello JAFFA Restaurant, I want to order:%0A";
+
+    if (selectedFoods.length === 0) {
+        alert("Please select at least one food");
+        return;
+    }
+
+    selectedFoods.forEach(food => {
+        message += "- " + food.value + "%0A";
+    });
+
+    let phoneNumber = "23275472011"; // CHANGE to your WhatsApp number
+    let url = "https://wa.me/" + phoneNumber + "?text=" + message;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
